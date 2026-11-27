@@ -1,0 +1,50 @@
+# .NET
+**/bin/
+**/obj/
+**/.vs/
+**/*.csproj.user
+**/TestResults/
+
+# Flutter / Dart / Android / iOS build output
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/build/
+**/coverage/
+**/*.iml
+**/android/local.properties
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+
+# Local secrets
+.env
+.env.*
+!.env.example
+**/secrets.json
+**/appsettings.Local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Course report drafts and generated render artifacts
+*.docx
+*.docx.tmp
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tmp
+artifacts/
+caption_review/
+er_candidates/
+extracted_figures/
+final_full_render/
+layout_qa_before/
+media_review/
+provided_doc_images/
+render_*/
+report_*/
+user_material_images/
+scripts/

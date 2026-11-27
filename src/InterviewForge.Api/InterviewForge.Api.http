@@ -1,0 +1,6 @@
+@InterviewForge.Api_HostAddress = http://localhost:5181
+
+GET {{InterviewForge.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

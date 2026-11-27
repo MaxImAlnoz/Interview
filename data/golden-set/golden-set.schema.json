@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interviewforge.local/schemas/golden-set.schema.json",
+  "title": "InterviewForge evaluation reference example",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "split", "labelSource", "question", "answer", "criteria", "labels"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "split": { "enum": ["dev", "held-out"] },
+    "labelSource": { "enum": ["human", "assistant_curated"] },
+    "question": { "type": "string", "minLength": 1 },
+    "answer": { "type": "string", "minLength": 1 },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterionId", "versionId", "statement", "dimension", "level"],
+        "properties": {
+          "criterionId": { "type": "string", "format": "uuid" },
+          "versionId": { "type": "string", "format": "uuid" },
+          "statement": { "type": "string", "minLength": 1 },
+          "dimension": { "enum": ["K", "P", "E", "A"] },
+          "level": { "enum": ["Junior", "Middle", "Senior"] }
+        }
+      }
+    },
+    "labels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterionId", "coverageStatus", "s", "errorTypes", "fragments"],
+        "properties": {
+          "criterionId": { "type": "string", "format": "uuid" },
+          "coverageStatus": { "enum": ["revealed", "partial", "not_revealed", "skipped"] },
+          "s": { "type": ["number", "null"], "enum": [0, 0.5, 1, null] },
+          "errorTypes": { "type": "array", "items": { "enum": ["major", "minor"] }, "uniqueItems": true },
+          "fragments": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "routingCriterionId": { "type": "string", "format": "uuid" },
+    "routingCovered": { "type": ["boolean", "null"] },
+    "finalCovered": { "type": ["boolean", "null"] }
+  }
+}

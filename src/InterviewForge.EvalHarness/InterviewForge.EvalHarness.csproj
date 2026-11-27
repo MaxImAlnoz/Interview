@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\InterviewForge.Application\InterviewForge.Application.csproj" />
+    <ProjectReference Include="..\InterviewForge.Domain\InterviewForge.Domain.csproj" />
+    <ProjectReference Include="..\InterviewForge.Infrastructure\InterviewForge.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>
